@@ -1,0 +1,402 @@
+/*
+ * ICA3PP 2027 — modern layer on top of the NSCLab conference template
+ * (bootstrap.min.css + custom.css, as used by ML4CS 2026 and ICA3PP 2019).
+ * The layout and class names stay the same; this file only refines type, spacing and surfaces.
+ */
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+
+body {
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #14181b;
+  background-color: #1b2630;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background photo: a soft shade keeps white header text legible on bright skies. */
+.site-background::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(180deg, rgba(8, 12, 16, .35) 0%, rgba(8, 12, 16, .08) 40%, rgba(8, 12, 16, .30) 100%);
+}
+@supports (height: 100lvh) {
+  .site-background { height: 100lvh; }
+}
+
+/* The template lays the page out as a CSS table; a fixed table layout keeps the page at
+   the viewport width even if some content is wider (otherwise phones zoom the whole page out). */
+.site-wrapper { table-layout: fixed; }
+
+.site-section { padding: 8px; }
+@media (min-width: 992px) {
+  .site-section { padding: 10px; }
+}
+
+/* Header */
+.jumbotron {
+  padding: 26px 16px 22px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, rgba(6, 10, 14, .66) 0%, rgba(6, 10, 14, .46) 100%);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
+}
+.jumbotron h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.jumbotron p {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .92);
+}
+@media (min-width: 768px) {
+  .jumbotron { padding: 44px 40px 38px; }
+  .jumbotron h1 { font-size: 64px; margin-bottom: 14px; }
+  .jumbotron p { font-size: 19px; }
+}
+@media (min-width: 1200px) {
+  .jumbotron h1 { font-size: 72px; }
+}
+
+/* Navigation: same black bar with equal cells; it now stays at the top while scrolling. */
+.site-section-nav {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.site-section-nav .mastnav {
+  background-color: rgba(0, 0, 0, .86);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
+}
+.mastnav-nav > li > a,
+.mastnav-toggle > li > a {
+  font-weight: 400;
+  letter-spacing: .01em;
+  transition: background-color .15s ease, color .15s ease;
+}
+.mastnav-nav > li > a { background-color: transparent; }
+.mastnav-nav > li > a:hover,
+.mastnav-nav > li > a:focus { color: #000; background-color: rgba(255, 255, 255, .9); }
+.mastnav-nav > .active > a,
+.mastnav-nav > .active > a:hover,
+.mastnav-nav > .active > a:focus { color: #000; background-color: #fff; font-weight: 600; cursor: default; }
+
+@media (max-width: 767px) {
+  .mastnav-toggle > li > a,
+  .mastnav-toggle > li > a:hover,
+  .mastnav-toggle > li > a:focus {
+    position: relative;
+    padding: 14px 44px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    background-color: transparent;
+  }
+  /* Chevron that turns when the menu opens */
+  .mastnav-toggle > li > a::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -7px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg);
+    transition: transform .2s ease, margin-top .2s ease;
+  }
+  .mastnav-toggle > li > a:not(.collapsed)::after { transform: rotate(-135deg); margin-top: -2px; }
+  .mastnav-nav > li > a {
+    padding: 13px 0;
+    font-size: 16px;
+    background-color: transparent;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+  }
+}
+@media (min-width: 768px) {
+  .mastnav-nav > li > a { padding: 15px 4px; font-size: 15px; }
+}
+@media (min-width: 992px) {
+  .mastnav-nav > li > a { font-size: 16px; }
+}
+@media (min-width: 1200px) {
+  .mastnav-nav > li > a { font-size: 17px; }
+}
+
+/* Banner: photo with an HTML caption (nothing is drawn into the image itself). */
+.banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #2a3540;
+  border-radius: 0 0 12px 12px;
+}
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .banner img { aspect-ratio: 3 / 1; }
+}
+.banner-caption {
+  position: absolute;
+  top: 9%;
+  right: 4%;
+  text-align: right;
+  color: #111;
+}
+.banner-kicker {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.banner-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+@media (min-width: 992px) {
+  .banner-kicker { font-size: 14px; }
+  .banner-title { font-size: 40px; }
+}
+@media (min-width: 1200px) {
+  .banner-title { font-size: 46px; }
+}
+
+/* Black information strip (ML4CS uses this place for the countdown). */
+.counter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, .86);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
+  color: #fff;
+}
+.counter-text span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .7);
+}
+.counter-text h3 {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.counter-note {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .counter-section { flex-direction: row; align-items: center; justify-content: space-between; padding: 30px 40px; }
+  .counter-text h3 { font-size: 30px; }
+  .counter-note { padding: 18px 26px; font-size: 15px; letter-spacing: .14em; }
+}
+
+/* Content panels */
+.mastbody {
+  padding: 22px 18px 24px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: saturate(130%) blur(18px);
+  backdrop-filter: saturate(130%) blur(18px);
+  color: #14181b;
+}
+.mastbody > * { max-width: 860px; margin-left: auto; margin-right: auto; }
+.mastbody h1,
+.mastbody h2 { text-wrap: balance; }
+.mastbody h1 { margin-top: 0; margin-bottom: 16px; font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.mastbody h2 { margin-top: 34px; margin-bottom: 12px; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.mastbody .lead { margin-bottom: 14px; font-size: 16px; font-weight: 400; line-height: 1.7; color: #23292e; }
+.mastbody a { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.mastbody a:hover,
+.mastbody a:focus { color: #fff; background-color: #000; text-decoration: none; }
+@media (min-width: 768px) {
+  .mastbody { padding: 42px 48px 44px; }
+  .mastbody h1 { font-size: 32px; margin-bottom: 18px; }
+  .mastbody h2 { font-size: 22px; margin-top: 40px; margin-bottom: 14px; }
+  .mastbody .lead { font-size: 17.5px; }
+}
+
+/* Tables keep the template markup (table table-bordered) with lighter rules. */
+.mastbody .table { margin-bottom: 0; background-color: transparent; font-size: 15px; }
+.mastbody .table-bordered { border: 0; border-top: 1px solid rgba(0, 0, 0, .14); }
+.mastbody .table-bordered > tbody > tr > td {
+  padding: 13px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .14);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.important-dates > tbody > tr > td:first-child { width: 48%; padding-right: 16px; font-weight: 600; }
+.important-dates .tba { color: #5a6268; }
+@media (max-width: 479px) {
+  /* Narrow phones: label above value */
+  .important-dates > tbody > tr > td { display: block; width: auto; }
+  .mastbody .important-dates > tbody > tr > td:first-child { width: auto; padding-bottom: 2px; border-bottom: 0; }
+  .mastbody .important-dates > tbody > tr > td + td { padding-top: 0; }
+}
+.news > tbody > tr > td strong { display: block; font-weight: 600; }
+.news-date { display: block; margin-bottom: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6b747b; }
+@media (min-width: 768px) {
+  .mastbody .table { font-size: 16.5px; }
+  .mastbody .table-bordered > tbody > tr > td { padding: 14px 6px; }
+}
+
+/* ICA3PP over the years */
+.editions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.editions li { display: flex; min-width: 0; }
+.editions-tile {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(0, 0, 0, .14);
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, .6);
+  color: #14181b;
+  font-size: clamp(12.5px, 3.5vw, 14.5px);   /* keeps "Copenhagen" inside a third of a phone screen */
+  font-weight: 600;
+  line-height: 1.3;
+}
+.editions-year { font-size: 12.5px; font-weight: 600; color: #6b747b; }
+.editions .is-mel .editions-tile { border-color: #14181b; }
+.editions .is-mel .editions-year { color: #14181b; }
+.editions .is-next .editions-tile { border-color: #000; background-color: #000; color: #fff; }
+.editions .is-next .editions-year { color: rgba(255, 255, 255, .75); }
+
+/* Editions whose website is still online: the whole tile is a link, marked with a small arrow. */
+.mastbody a.editions-tile {
+  color: #14181b;
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.mastbody a.editions-tile::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  background-color: currentColor;
+  opacity: .6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1h6v6M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.mastbody a.editions-tile:hover,
+.mastbody a.editions-tile:focus-visible { border-color: #000; background-color: #000; color: #fff; }
+.mastbody a.editions-tile:hover .editions-year,
+.mastbody a.editions-tile:focus-visible .editions-year { color: rgba(255, 255, 255, .75); }
+/* After a mouse click the tile keeps focus; custom.css paints a:focus black, so undo that unless hovered. */
+.mastbody a.editions-tile:focus:not(:focus-visible):not(:hover) { background-color: rgba(255, 255, 255, .6); color: #14181b; }
+@media (min-width: 360px) {
+  .editions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 480px) {
+  .editions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .editions-tile { padding: 9px 11px; font-size: 14.5px; }
+}
+@media (min-width: 768px) {
+  .editions { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .editions-tile { font-size: 15.5px; }
+}
+@media (min-width: 992px) {
+  .editions { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* People (committee page) */
+.people { padding: 0; list-style: none; }
+.people li { padding: 12px 0; border-bottom: 1px solid rgba(0, 0, 0, .12); font-size: 16px; line-height: 1.5; }
+.people li:first-child { border-top: 1px solid rgba(0, 0, 0, .12); }
+.people-name { display: block; font-weight: 600; }
+.people-role { font-weight: 400; color: #5a6268; }
+.people-org { display: block; color: #3b4247; }
+@media (min-width: 768px) {
+  .people li { font-size: 17px; }
+}
+
+/* Logos */
+.masttail .img-sponsor {
+  height: 64px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  opacity: 1;
+}
+.masttail a:hover .img-sponsor,
+.masttail a:focus .img-sponsor { box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); }
+@media (min-width: 768px) {
+  .masttail .img-sponsor { height: 120px; padding: 18px 20px; }
+}
+
+@media (max-width: 479px) {
+  /* Narrow phones: two logos per row so they stay legible */
+  .masttail > .col-xs-3 { width: 50%; }
+  .masttail > .logo-1, .masttail > .logo-3 { padding: 0 4px 0 0; }
+  .masttail > .logo-2, .masttail > .logo-4 { padding: 0 0 0 4px; }
+  .masttail > .logo-1, .masttail > .logo-2 { margin-bottom: 8px; }
+  .masttail .img-sponsor { height: 84px; padding: 14px 16px; }
+}
+
+/* Footer */
+.mastfoot {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: rgba(0, 0, 0, .6);
+  color: rgba(255, 255, 255, .85);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: center;
+}
+.mastfoot p { margin: 0; }
+.mastfoot p + p { margin-top: 4px; }
+
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+a:focus:not(:focus-visible) { outline: 0; }
+.mastbody :focus-visible { outline-color: #000; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mastnav-toggle > li > a::after,
+  .mastnav-nav > li > a,
+  .mastbody a.editions-tile { transition: none; }
+  .collapsing { transition: none; }
+}

@@ -1,0 +1,12 @@
+# Kept on the maintainer's computer only
+MAINTAINER-NOTES.zh.md
+tools/
+review/
+archive/
+ica3pp2019/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+node_modules/
+*.built.html
