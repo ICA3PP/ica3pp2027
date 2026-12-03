@@ -262,6 +262,20 @@ body {
 }
 .important-dates > tbody > tr > td:first-child { width: 48%; padding-right: 16px; font-weight: 600; }
 .important-dates .tba { color: #5a6268; }
+/* Group headings inside the dates table (Cycle 1, Cycle 2, Both cycles) */
+.mastbody .important-dates > tbody > tr.dates-group > th {
+  padding: 22px 4px 7px;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, .14);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  color: #14181b;
+}
+.mastbody .important-dates > tbody > tr.dates-group:first-child > th { padding-top: 12px; }
 @media (max-width: 479px) {
   /* Narrow phones: label above value */
   .important-dates > tbody > tr > td { display: block; width: auto; }
